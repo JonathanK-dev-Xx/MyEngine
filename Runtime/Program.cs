@@ -1,14 +1,14 @@
 ﻿using Engine.Core;
 
-using var app = new GameApp();
-app.Run();
+namespace Runtime;
 
-class GameApp : Application
+internal sealed class SandboxApp() : Application("MyEngine Sandbox");
+
+internal static class Program
 {
-    public GameApp() : base("MyEngine") { }
-
-    protected override void OnUpdate(float dt)
+    private static void Main()
     {
-        // game logic goes here
+        using var app = new SandboxApp();
+        app.Run();
     }
 }

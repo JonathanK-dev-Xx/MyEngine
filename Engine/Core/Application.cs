@@ -1,10 +1,12 @@
 using Silk.NET.OpenGL;
+using WorldScene = Engine.Scene.Scene;
 
 namespace Engine.Core;
 
 public abstract class Application : IDisposable
 {
     protected Window Window { get; }
+    protected WorldScene? ActiveScene { get; set; }
 
     protected Application(string title, int width = 1280, int height = 720)
     {
@@ -15,6 +17,7 @@ public abstract class Application : IDisposable
         {
             Time.DeltaTime = (float)dt;
             Time.TotalTime += dt;
+            ActiveScene?.Update((float)dt);
             OnUpdate((float)dt);
         };
         Window.Render += _ =>
@@ -25,7 +28,7 @@ public abstract class Application : IDisposable
         };
     }
 
-    protected virtual void OnLoad()  => Logger.Info("Application loaded");
+    protected virtual void OnLoad() => Logger.Info("Application loaded");
     protected virtual void OnUpdate(float deltaTime) { }
     protected virtual void OnRender() { }
 

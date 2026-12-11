@@ -26,10 +26,15 @@ public sealed class Window : IDisposable
 
         _window = Silk.NET.Windowing.Window.Create(options);
 
-        _window.Load += () => { Gl = _window.CreateOpenGL(); Load?.Invoke(); };
+        _window.Load += () =>
+        {
+            Gl = _window.CreateOpenGL();
+            Gl.Viewport(0, 0, (uint)_window.FramebufferSize.X, (uint)_window.FramebufferSize.Y);
+            Load?.Invoke();
+        };
         _window.Update += dt => Update?.Invoke(dt);
         _window.Render += dt => Render?.Invoke(dt);
-        _window.FramebufferResize += s => Gl.Viewport(0, 0, (uint)s.X, (uint)s.Y);
+        _window.FramebufferResize += s => Gl?.Viewport(0, 0, (uint)s.X, (uint)s.Y);
     }
 
     public void Run() => _window.Run();
